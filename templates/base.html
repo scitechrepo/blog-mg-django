@@ -1,0 +1,33 @@
+
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}My Django Blog{% endblock %}</title>
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  {% if user.is_authenticated %}
+  <header class="bg-white shadow p-6 mb-8">
+    <h1 class="text-4xl font-bold text-purple-700 mb-6">
+      <a href="{% url 'post_list' %}" class="hover:underline">My Django Blog</a>
+    </h1>
+    <nav class="flex items-center gap-4">
+      <a href="{% url 'post_create' %}" class="bg-purple-600 text-white px-2 py-2 rounded hover:bg-purple-700 transition">New Post</a>
+        <form action="{% url 'logout' %}" method="post" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="ml-2 bg-gray-200 text-gray-800 px-3 py-2 rounded hover:bg-gray-300 transition">Logout</button>
+        </form>
+    </nav>
+  </header>
+  {% endif %}
+  <main class="flex-1 container mx-auto px-4">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="bg-white border-t mt-8 p-4 text-center text-gray-600">
+    <p>Simple blog - generated for you</p>
+  </footer>
+</body>
+</html>

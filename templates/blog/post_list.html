@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block title %}Posts - My Django Blog{% endblock %}
+{% block content %}
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-3xl font-bold mb-8 text-gray-800">Posts</h2>
+    <div class="space-y-6">
+      {% for post in posts %}
+        <article class="bg-white shadow rounded-lg p-6 hover:shadow-xl transition">
+          <h3 class="text-2xl font-semibold text-purple-700 mb-2">
+            <a href="{{ post.get_absolute_url }}" class="hover:underline" title="{{ post.body|striptags|truncatechars:100 }}">{{ post.title }} - {{ post.poster }}</a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-2">Published: {{ post.created }}</p>
+        </article>
+      {% empty %}
+        <p class="text-gray-500">No posts yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

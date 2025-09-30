@@ -1,0 +1,11 @@
+
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - My Django Blog{% endblock %}
+{% block content %}
+  <article class="max-w-2xl mx-auto bg-white shadow rounded-lg p-8">
+    <h2 class="text-3xl font-bold text-purple-700 mb-4">{{ post.title }} - {{ post.poster }}</h2>
+    <p class="text-gray-600 text-sm mb-6">Published: {{ post.created }}</p>
+    <div class="prose prose-lg mb-8">{{ post.body|linebreaks }}</div>
+    <a href="{% url 'post_edit' post.slug %}" class="inline-block bg-purple-600 text-white px-5 py-2 rounded hover:bg-purple-700 transition">Edit</a>
+  </article>
+{% endblock %}
